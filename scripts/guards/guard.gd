@@ -303,7 +303,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = 0.0
 		velocity.z = 0.0
-		rotation.y = yaw
+	rotation.y = yaw
 	yaw_sync = yaw
 	_apply_gravity_and_move(delta, moving)
 	_update_state_visual()
