@@ -167,8 +167,9 @@ func _run_client() -> void:
 	_check(ok, "client starts joining 127.0.0.1:%d" % port, Net.last_error)
 	if not ok:
 		return
-	var connected: bool = await _wait_until(func(): return Net.state == Net.State.CONNECTED or GameState.players.size() == 4, 25.0)
-	_check(connected and GameState.players.size() == 4, "client sees 4 players in the lobby", "state=%d players=%d" % [Net.state, GameState.players.size()])
+	# Wait until the client is connected AND has received all four lobby entries.
+	var connected: bool = await _wait_until(func(): return Net.state == Net.State.CONNECTED and GameState.players.size() == 4, 25.0)
+	_check(connected, "client sees 4 players in the lobby", "state=%d players=%d" % [Net.state, GameState.players.size()])
 	if not connected:
 		return
 	var me: int = multiplayer.get_unique_id()
