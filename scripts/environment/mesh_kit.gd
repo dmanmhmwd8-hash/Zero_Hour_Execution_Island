@@ -203,7 +203,7 @@ static func add_multi_wall_x(parent: Node, z: float, x0: float, x1: float, y0: f
 		if a > cur:
 			add_box(parent, Vector3((cur + a) * 0.5, y0 + height * 0.5, z), Vector3(a - cur, height, thick), mat_name)
 		if door_height < height:
-			add_box(parent, Vector3((a + b) * 0.5, y0 + door_height + (height - door_height) * 0.5, z), Vector3(b - a, height, thick), mat_name)
+			add_box(parent, Vector3((a + b) * 0.5, y0 + door_height + (height - door_height) * 0.5, z), Vector3(b - a, height - door_height, thick), mat_name)
 		cur = b
 	if cur < x1:
 		add_box(parent, Vector3((cur + x1) * 0.5, y0 + height * 0.5, z), Vector3(x1 - cur, height, thick), mat_name)
