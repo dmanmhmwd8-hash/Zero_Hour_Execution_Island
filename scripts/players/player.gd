@@ -136,7 +136,7 @@ func _build() -> void:
 	name_tag.font_size = 30
 	name_tag.outline_size = 8
 	name_tag.modulate = Color(1, 1, 1)
-	var font = load("res://assets/fonts/Cairo.ttf")
+	var font = UITheme.regular()
 	if font != null:
 		name_tag.font = font
 	add_child(name_tag)
