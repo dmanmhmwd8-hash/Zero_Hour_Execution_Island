@@ -2,7 +2,15 @@ class_name UITheme
 extends RefCounted
 ## Shared Arabic RTL theme helpers. Font: Cairo (SIL OFL 1.1) from assets/fonts.
 
-const FONT_PATH := "res://assets/fonts/Cairo.ttf"
+const FONT_PATH := "res://assets/fonts/Cairo.woff2"
+const FONT_CACHE_PATH := "user://Cairo.woff2"
+## Cairo subset (WOFF2) is stored in four base64 parts and joined on first use.
+const FONT_PARTS := [
+	"res://assets/fonts/Cairo.woff2.b64.1",
+	"res://assets/fonts/Cairo.woff2.b64.2",
+	"res://assets/fonts/Cairo.woff2.b64.3",
+	"res://assets/fonts/Cairo.woff2.b64.4",
+]
 const COL_BG := Color(0.035, 0.055, 0.085, 0.92)
 const COL_PANEL := Color(0.06, 0.09, 0.135, 0.92)
 const COL_BORDER := Color(0.25, 0.42, 0.6, 0.65)
@@ -18,17 +26,51 @@ const AR_DIGITS := ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
 
 static var _regular: FontFile
 static var _bold: FontVariation
+static var _font_file := ""
+
+
+static func _resolve_font_path() -> String:
+	if _font_file != "":
+		return _font_file
+	if FileAccess.file_exists(FONT_PATH):
+		_font_file = FONT_PATH
+		return _font_file
+	var b64 := ""
+	for part in FONT_PARTS:
+		if not FileAccess.file_exists(part):
+			push_warning("جزء الخط العربي مفقود: " + part)
+			return ""
+		b64 += FileAccess.get_file_as_string(part).strip_edges()
+	if b64.is_empty():
+		return ""
+	var raw := Marshalls.base64_to_raw(b64)
+	if raw.size() < 4096:
+		push_warning("بيانات الخط العربي غير صالحة")
+		return ""
+	var f := FileAccess.open(FONT_CACHE_PATH, FileAccess.WRITE)
+	if f == null:
+		push_warning("تعذر كتابة الخط العربي في: " + FONT_CACHE_PATH)
+		return ""
+	f.store_buffer(raw)
+	f.close()
+	_font_file = FONT_CACHE_PATH
+	return _font_file
 
 
 static func regular() -> Font:
 	if _regular == null:
-		_regular = load(FONT_PATH)
-		if _regular == null:
+		var path := _resolve_font_path()
+		if path == "":
 			push_warning("تعذر تحميل الخط العربي: " + FONT_PATH)
 			return ThemeDB.fallback_font
+		var ff := FontFile.new()
+		if ff.load_dynamic_font(path) != OK:
+			push_warning("تعذر فتح الخط العربي: " + path)
+			return ThemeDB.fallback_font
 		# Slightly larger default hinting for phone screens.
-		_regular.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
-		_regular.hinting = TextServer.HINTING_LIGHT
+		ff.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+		ff.hinting = TextServer.HINTING_LIGHT
+		_regular = ff
 	return _regular
 
 
