@@ -1,0 +1,66 @@
+; Engine configuration file.
+; Zero Hour: Execution Island (ساعة الصفر: جزيرة الإعدام)
+; Godot 4.3 project targeting Android phones (landscape, touch controls, GL Compatibility).
+
+config_version=5
+
+[application]
+
+config/name="ساعة الصفر: جزيرة الإعدام"
+config/description="Zero Hour: Execution Island - Arabic cooperative LAN escape thriller for Android"
+config/tags=PackedStringArray("thriller", "coop", "lan", "arabic", "android")
+run/main_scene="res://scenes/main_menu/main_menu.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+boot_splash/bg_color=Color(0.02, 0.03, 0.05, 1)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[autoload]
+
+Settings="*res://systems/save/settings_manager.gd"
+Audio="*res://systems/audio/audio_manager.gd"
+GameState="*res://systems/game_state/game_state.gd"
+Net="*res://systems/network/network_manager.gd"
+Campaign="*res://systems/campaign/campaign_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation="sensor_landscape"
+window/size/window_width_override=1280
+window/size/window_height_override=720
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=false
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Players"
+3d_physics/layer_3="Interactables"
+3d_physics/layer_4="Guards"
+
+[physics]
+
+common/physics_ticks_per_second=60
+3d/default_gravity=22.0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_3d=0
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+lights_and_shadows/positional_shadow/atlas_size=1024
+environment/defaults/default_clear_color=Color(0.012, 0.02, 0.04, 1)
