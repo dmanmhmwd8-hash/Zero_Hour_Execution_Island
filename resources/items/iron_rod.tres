@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "iron_rod"
+name_ar = "قضيب حديدي"
+display_type = "small"
+weight = 0.8
+icon_color = Color(0.6, 0.62, 0.66, 1)
+description = "قضيب رفيع يكسر قفل زنزانة قديماً. يُستخدم مرة واحدة."

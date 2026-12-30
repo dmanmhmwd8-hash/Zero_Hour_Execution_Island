@@ -1,0 +1,69 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/prison/prison.tscn" id="2_prison"]
+[ext_resource type="PackedScene" path="res://scenes/courtyard/courtyard.tscn" id="3_courtyard"]
+[ext_resource type="PackedScene" path="res://scenes/harbor/harbor.tscn" id="4_harbor"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ocean.tscn" id="5_ocean"]
+[ext_resource type="PackedScene" path="res://scenes/environment/lighthouse.tscn" id="6_lighthouse"]
+[ext_resource type="PackedScene" path="res://scenes/boat/boat.tscn" id="7_boat"]
+[ext_resource type="Script" path="res://systems/detection/alarm_system.gd" id="8_alarm"]
+[ext_resource type="Script" path="res://systems/events/event_director.gd" id="9_events"]
+[ext_resource type="Script" path="res://ui/touch/touch_controls.gd" id="10_touch"]
+[ext_resource type="Script" path="res://ui/campaign/day_transition.gd" id="11_transition"]
+[ext_resource type="Script" path="res://ui/hud/hud.gd" id="12_hud"]
+[ext_resource type="Script" path="res://ui/results/results_screen.gd" id="13_results"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="Prison" parent="." instance=ExtResource("2_prison")]
+
+[node name="Courtyard" parent="." instance=ExtResource("3_courtyard")]
+
+[node name="Harbor" parent="." instance=ExtResource("4_harbor")]
+
+[node name="Ocean" parent="." instance=ExtResource("5_ocean")]
+
+[node name="Lighthouse" parent="." instance=ExtResource("6_lighthouse")]
+
+[node name="Boat" parent="." instance=ExtResource("7_boat")]
+
+[node name="Alarm" type="Node" parent="."]
+script = ExtResource("8_alarm")
+
+[node name="Events" type="Node" parent="."]
+script = ExtResource("9_events")
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Players"]
+spawn_path = NodePath("..")
+
+[node name="Guards" type="Node3D" parent="."]
+
+[node name="GuardSpawner" type="MultiplayerSpawner" parent="Guards"]
+spawn_path = NodePath("..")
+
+[node name="WorldItems" type="Node3D" parent="."]
+
+[node name="Touch" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="TouchControls" type="Control" parent="Touch"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_touch")
+
+[node name="Transition" type="CanvasLayer" parent="."]
+script = ExtResource("11_transition")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("12_hud")
+
+[node name="Results" type="CanvasLayer" parent="."]
+script = ExtResource("13_results")
